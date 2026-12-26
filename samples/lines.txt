@@ -1,0 +1,868 @@
+# One old or new line of code per line. check.py runs each one, fixes it, and runs the result.
+# ;; is a new line, and @N@ is a line break inside a text.
+
+[np] NumPy
+i=(np.random.rand(4)*3+0.5).astype(int);;x[i]
+n=len(x);;half=n/2;;x[:half]
+np.alltrue(x)
+np.array(map(float,['1','2'])).sum()
+np.asfarray([1])
+np.asscalar(x[0:1])
+np.bool(1)
+np.bool8
+np.complex
+np.complex_
+np.concatenate((a for a in [x,x]))
+np.cumproduct(x)
+np.cumsum(x);;np.float64(3)
+np.disp(x)
+np.find_common_type([],[np.float64])
+np.fix(x)
+np.float(3)
+np.float_
+np.fromstring('1 2',sep=' ')
+np.fromstring(b'abc',dtype=np.uint8)
+np.in1d(x,[1])
+np.Inf
+np.Infinity
+np.infty
+np.int(3)
+np.int0
+np.issubdtype(x.dtype,float)
+np.lib.stride_tricks.as_strided(x)
+np.linspace(0,1,10/2)
+np.loads
+np.long
+np.mean({'a':1,'b':2}.values())
+np.msort(x)
+np.NAN
+np.NaN
+np.NINF
+np.object
+np.PINF
+np.product(x)
+np.random.normal(0,1,0.5*10)
+np.random.randint(0,high=5.0)
+np.random.random_integers(1,6)
+np.random.seed(0);np.random.rand(3)
+np.rank(x)
+np.recfromcsv
+np.round_(x)
+np.row_stack([x,x])
+np.safe_eval('1')
+np.sometrue(x)
+np.str
+np.string_
+np.sum(i for i in range(3))
+np.trapz(x)
+np.unicode
+np.unicode_
+np.vstack(a for a in [x,x])
+np.zeros(10/2)
+from numpy.lib import pad
+print([np.mean(x)])
+print(np.float64(3))
+split=0.8*len(x);;a=x[:split]
+x.itemset(0,1)
+x.ptp()
+x.shape=(2,3)
+x.tostring()
+x[:len(x)/2]
+x[len(x)//2]
+x[np.arange(3)*2]
+
+[pd] pandas
+(df[['a']]-df[['a']].mean()).abs().mean()
+df.a.fillna(0,inplace=True)
+df.a.sum()
+df.a=df.a.fillna(0)
+df.append(df2)
+df.append({'a':1},ignore_index=True)
+df.as_matrix()
+df.astype({'a':'float'})
+df.columns.get_values()
+df.convert_objects()
+df.corr()
+df.describe()
+df.drop('a',1)
+df.drop('a',axis=1,inplace=True)
+df.drop(['a'],axis=1)
+df.drop_duplicates('a',take_last=True)
+df.drop_duplicates(cols='a',take_last=True)
+df.dropna(1)
+df.fillna(0)
+df.fillna(df.mean())
+df.fillna(method='ffill')
+df.fillna({'c':0})
+df.first('3D')
+df.get_dtype_counts()
+df.get_value(0,'a')
+df.groupby('a').mean()
+df.groupby('b').agg(np.mean)
+df.groupby('b').agg({'a':'mean','c':np.mean})
+df.groupby('b').apply(lambda g:g['a'].sum())
+df.groupby('b')['a'].agg({'m':'mean'})
+df.groupby('b',squeeze=True)
+df.icol(1)
+df.iget_value(0,1)
+df.infer_objects()
+df.info(null_counts=True)
+df.irow(0)
+df.isnull().sum().iloc[0]
+df.ix[0]
+df.loc[df['a']>1,'a']=9;print(list(df['a']))
+df.loc[df['a']>1]['c']=5;print(list(df['c']))
+df.lookup([0],['a'])
+df.map(str)
+df.mean()
+df.median()
+df.pivot('a','b','c')
+df.pivot(index='a',columns='b',values='c')
+df.plot(kind='bar')
+df.quantile(0.5)
+df.reindex_axis(['a'],axis=1)
+df.rename({'a':'z'},axis=1,inplace=True)
+df.rename_axis('x',axis=1)
+df.replace({'b':{'x':1}})
+df.set_axis(['q','r','s'],axis=1)
+df.set_axis(['q','r','s'],axis=1,inplace=False)
+df.set_index('b').sum(level=0)
+df.skew()
+df.sort('a')
+df.sort_index(by='a',ascending=False)
+df.sort_values('a')
+df.sort_values('a',0,False)
+df.stack()
+df.std()
+df.sum()
+df.to_csv(line_terminator='@N@')
+df.to_dict('records')
+df.to_html(None)
+df.values
+df.where(df['a']>1)
+df['a'].agg({'x':'mean'})
+df['a'].append(df['c'])
+df['a'].argmax()
+df['a'].astype(np.int)
+df['a'].clip_lower(2)
+df['a'].groupby(df['b']).mean()
+df['a'].idxmax()
+df['a'].iloc[0]=5;print(list(df['a']))
+df['a'].map({1:'one'}).values
+df['a'].nonzero()
+df['a'].order()
+df['a'].ptp()
+df['a'].ravel()
+df['a'].replace(1,np.nan)
+df['a'].reshape(-1,1)
+df['a'].to_numpy().nonzero()
+df['a'][0]=9;print(df['a'][0])
+df['a'][df['a']>1]=9;print(list(df['a']))
+df['b'].astype('category').cat.codes
+df['b'].get_values()
+df['b'].isnull().sum()
+df['b'].map({'x':1,'y':2,'z':3})
+df['b'].replace('x','q',inplace=True);print(list(df['b']))
+df['b'].replace(['x','y','z'],[1,2,3])
+df['b'].replace({'x':0,'y':1,'z':2},inplace=True);print(df['b'].tolist())
+df['b'].str.contains('x').sum()
+df['b'].str.replace('[xy]','q')
+df['b'].str.replace('[xy]','q',regex=True)
+df['b'].str.replace('x','q')
+df['b'].values.reshape(-1,1)
+df['b'][0]
+df['c'].fillna(0,inplace=True);print(df['c'].isnull().sum())
+df['c'].fillna(method='bfill')
+df['c'].interpolate(method='linear')
+df['c']=df['c'].fillna(0);print(df['c'].isnull().sum())
+df['new']=df['a'].apply(lambda v:v*2)
+df[['a','c']].mad()
+df[['a']].applymap(str)
+import io;;df.to_csv(io.StringIO(),';')
+import io;;df.to_excel(io.BytesIO(),'Sheet1')
+import io;;df.to_excel(io.BytesIO(),encoding='utf-8')
+import io;;pd.read_csv(io.StringIO('a;b@N@1;2'),';')
+import io;;pd.read_excel
+import io;pd.read_csv(io.StringIO('a b@N@1 2'),delim_whitespace=True)
+import io;pd.read_csv(io.StringIO('a,b@N@1,2'),error_bad_lines=False)
+import io;pd.read_csv(io.StringIO('a,b@N@1,2'),header=None,prefix='x')
+import io;pd.read_csv(io.StringIO('a,b@N@1,2'),squeeze=True)
+import io;pd.read_csv(io.StringIO('a,b@N@2024-01-01,2'),parse_dates=['a'],date_parser=pd.to_datetime)
+import io;pd.read_csv(io.StringIO('a,b@N@2024-01-01,2'),parse_dates=['a'],infer_datetime_format=True)
+k=df.keys();;k[0]
+list(df.iteritems())
+list(df['a'].iteritems())
+from pandas.io.json import json_normalize
+from pandas.tools.plotting import scatter_matrix
+pd.Categorical(df['b']).codes
+pd.concat([df,df2],axis=1,join_axes=[df.index])
+pd.DataFrame.from_items([('a',[1]),('b',[2])])
+pd.date_range('2020-01-01','2020-01-05',closed='left')
+pd.date_range('2024-01-01',periods=3,freq='H')
+pd.date_range('2024-01-01',periods=3,freq='M')
+pd.datetime.now()
+pd.ewma(df['a'],halflife=2)
+pd.ewma(df['a'],span=2,min_periods=1)
+pd.expanding_mean(df['a'],2)
+pd.Grouper(freq='M')
+pd.Int64Index([1,2])
+pd.io.json.json_normalize([{'a':1}])
+pd.melt(df,'a','c')
+pd.np.nan
+pd.options.mode.chained_assignment=None
+pd.Panel
+pd.rolling_apply(df['a'],2,lambda v:v.sum())
+pd.rolling_corr(df['a'],df['c'],2)
+pd.rolling_mean(df['a'],2)
+pd.rolling_mean(df['a'],window=2)
+pd.scatter_matrix(df)
+pd.Series(ts.index).dt.day_name()
+pd.Series(ts.index).dt.isocalendar().week
+pd.Series(ts.index).dt.week
+pd.Series(ts.index).dt.weekofyear
+pd.set_option('display.height',500)
+pd.set_option('display.max_columns',50)
+pd.set_option('display.max_colwidth',-1)
+pd.set_option('display.mpl_style','default')
+pd.set_option('max_rows',10)
+pd.set_option('mode.chained_assignment',None)
+pd.set_option('precision',3)
+pd.TimeGrouper('M')
+pd.TimeSeries([1,2])
+pd.Timestamp('2024-01-01').weekday_name
+pd.to_datetime(['2020-01-01','x'],coerce=True)
+pd.to_timedelta(3,unit='D')
+pd.to_timedelta(3,unit='H')
+pd.to_timedelta(3,unit='h')
+pd.value_counts(df['a'])
+print(df.corr(numeric_only=True).shape, df.mean(numeric_only=True).shape, df.quantile(.5,numeric_only=True).shape)
+print(df.dtypes.tolist())
+print(df.groupby('a').mean(numeric_only=True).shape)
+print(df.isnull().sum()[0])
+print(df['b'].dtype in ('object','str'), df['a'].dtype in ('object','str'))
+print(df['b'].dtype=='object',df['b'].dtype==object,df['b'].dtype=='O')
+print(df['b'].dtype=='str', df.dtypes.astype(str).isin(['object','str']).tolist())
+print(df['b'].mode()[0])
+print(df['b'].value_counts()[0])
+print(list(df.dtypes[df.dtypes=='object'].index))
+print(list(df.select_dtypes('object').columns))
+print(list(df.select_dtypes(exclude=['object']).columns))
+print(list(df.select_dtypes(include=['object','str']).columns))
+print(list(df.select_dtypes(include=['object']).columns))
+print(list(df.select_dtypes(include=[np.number]).columns))
+print(pd.get_dummies(df['b']).dtypes.iloc[0])
+print(pd.get_dummies(df['b'],dtype=int).dtypes.iloc[0])
+s=df['a'].copy();;s.sort()
+s=df['a'].copy();;s.sort(ascending=False)
+s=pd.Series([1,2,3],index=[1,2,3]);;s[1]
+s=pd.Series([1,2],index=['p','q']);;s[0]
+ts.index.day_name()
+ts.index.dayofweek
+ts.index.to_period('A')
+ts.index.to_period('M')
+ts.index.week
+ts.index.weekofyear
+ts.last('3D')
+ts.resample('10s').mean()
+ts.resample('10S').mean()
+ts.resample('A').mean()
+ts.resample('BM').mean()
+ts.resample('D').mean()
+ts.resample('H').mean()
+ts.resample('M').mean()
+ts.resample('M',how='mean')
+ts.resample('ME').mean()
+ts.resample('MS').mean()
+ts.resample('Q').mean()
+ts.resample('T').mean()
+ts.resample('W').mean()
+ts.resample('Y').mean()
+import warnings;pd.melt(df,id_vars='a')
+
+[sk] scikit-learn
+from sklearn import cross_validation;;for i,(a,b) in enumerate(cross_validation.StratifiedKFold(y,2)):;;    X[a]
+from sklearn.calibration import CalibratedClassifierCV;;from sklearn.svm import SVC;;m=SVC().fit(X,y);;CalibratedClassifierCV(m,method='sigmoid',cv='prefit').fit(X,y)
+from sklearn.calibration import CalibratedClassifierCV;from sklearn.svm import SVC;CalibratedClassifierCV(base_estimator=SVC())
+from sklearn.cluster import AgglomerativeClustering;AgglomerativeClustering(n_clusters=3,affinity='euclidean',linkage='ward')
+from sklearn.cluster import KMeans;KMeans(3,n_jobs=2)
+from sklearn.cluster import KMeans;KMeans(n_clusters=3).fit(X)
+from sklearn.cluster import KMeans;KMeans(n_clusters=3,algorithm='auto').fit(X)
+from sklearn.cluster import KMeans;KMeans(n_clusters=3,algorithm='full').fit(X)
+from sklearn.cluster.bicluster import SpectralCoclustering
+from sklearn.cluster.k_means_ import KMeans
+from sklearn.compose import ColumnTransformer;from sklearn.preprocessing import OneHotEncoder;Z=np.array([['a',1,2],['b',3,4]],dtype=object);print(ColumnTransformer([('onehot',OneHotEncoder(),[0])],remainder='passthrough',sparse_threshold=1).fit_transform(Z).toarray())
+from sklearn.compose import make_column_transformer;from sklearn.preprocessing import OneHotEncoder;make_column_transformer(([0],OneHotEncoder())).fit(X)
+from sklearn.covariance import graph_lasso
+from sklearn.covariance import GraphLasso
+from sklearn.covariance import GraphLassoCV
+from sklearn.cross_validation import KFold;;for a,b in KFold(X.shape[0],3,shuffle=True):;;    X[a]
+from sklearn.cross_validation import KFold;;kf=KFold(len(X),n_folds=3,random_state=1);;for a,b in kf:;;    X[a]
+from sklearn.cross_validation import LabelKFold;;for a,b in LabelKFold(y,n_folds=3):;;    X[a]
+from sklearn.cross_validation import LeaveOneOut;;l=LeaveOneOut(len(X));;n=sum(1 for a,b in l)
+from sklearn.cross_validation import ShuffleSplit;;for a,b in ShuffleSplit(len(X),n_iter=2,test_size=.2,random_state=0):;;    X[a]
+from sklearn.cross_validation import StratifiedKFold,cross_val_score;;from sklearn.svm import SVC;;cross_val_score(SVC(),X,y,cv=StratifiedKFold(y,2))
+from sklearn.cross_validation import StratifiedShuffleSplit;;s=StratifiedShuffleSplit(y,3,test_size=.2);;len(s);;for a,b in s:;;    X[a]
+from sklearn.cross_validation import train_test_split
+from sklearn.datasets import fetch_mldata
+from sklearn.datasets import load_boston
+from sklearn.datasets import load_iris;load_iris().data
+from sklearn.datasets.base import Bunch;;Bunch(a=1)
+from sklearn.datasets.samples_generator import make_blobs
+from sklearn.decomposition import LatentDirichletAllocation;LatentDirichletAllocation(n_topics=2)
+from sklearn.decomposition import NMF;NMF(2,alpha_W=.1).fit(X)
+from sklearn.decomposition import PCA;PCA(2).fit(X)
+from sklearn.decomposition import PCA;PCA(n_components=2,svd_solver='randomized').fit(X)
+from sklearn.decomposition import RandomizedPCA
+from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis;;q=QuadraticDiscriminantAnalysis(store_covariances=True).fit(X,y);;q.covariances_
+from sklearn.ensemble import AdaBoostClassifier;AdaBoostClassifier(algorithm='SAMME').fit(X,y)
+from sklearn.ensemble import AdaBoostClassifier;AdaBoostClassifier(algorithm='SAMME.R').fit(X,y)
+from sklearn.ensemble import AdaBoostClassifier;from sklearn.tree import DecisionTreeClassifier;AdaBoostClassifier(base_estimator=DecisionTreeClassifier())
+from sklearn.ensemble import BaggingClassifier;BaggingClassifier(base_estimator=None)
+from sklearn.ensemble import GradientBoostingClassifier;GradientBoostingClassifier(loss='deviance').fit(X,y)
+from sklearn.ensemble import GradientBoostingRegressor;;m=GradientBoostingRegressor(n_estimators=5);;m.set_params(loss='ls');;m.fit(X,y)
+from sklearn.ensemble import GradientBoostingRegressor;GradientBoostingRegressor(criterion='friedman_mse').fit(X,y)
+from sklearn.ensemble import GradientBoostingRegressor;GradientBoostingRegressor(criterion='squared_error').fit(X,y)
+from sklearn.ensemble import GradientBoostingRegressor;GradientBoostingRegressor(loss='ls').fit(X,y)
+from sklearn.ensemble import IsolationForest;IsolationForest(behaviour='new')
+from sklearn.ensemble import RandomForestClassifier;m=RandomForestClassifier().fit(X,y);m.n_features_
+from sklearn.ensemble import RandomForestClassifier;RandomForestClassifier(100).fit(X,y).score(X,y)
+from sklearn.ensemble import RandomForestClassifier;RandomForestClassifier(max_features='auto').fit(X,y)
+from sklearn.ensemble import RandomForestClassifier;RandomForestClassifier(min_impurity_split=1e-7)
+from sklearn.ensemble import RandomForestClassifier;RandomForestClassifier(n_estimators=10,criterion='entropy',random_state=0).fit(X,y)
+from sklearn.ensemble import RandomForestClassifier;RandomForestClassifier(oob_score=True).fit(X,y)
+from sklearn.ensemble import RandomForestRegressor;RandomForestRegressor(criterion='friedman_mse').fit(X,y)
+from sklearn.ensemble import RandomForestRegressor;RandomForestRegressor(criterion='mse').fit(X,y)
+from sklearn.ensemble import VotingClassifier;from sklearn.svm import SVC;VotingClassifier([('a',SVC())],flatten_transform=None)
+from sklearn.ensemble.forest import RandomForestClassifier
+from sklearn.experimental import enable_hist_gradient_boosting
+from sklearn.externals import joblib
+from sklearn.externals import six;;six.string_types
+from sklearn.externals.joblib import Memory;;Memory(cachedir=None)
+from sklearn.externals.six import StringIO
+from sklearn.externals.six.moves import xrange;;for i in xrange(3): pass
+from sklearn.feature_extraction.text import CountVectorizer;v=CountVectorizer().fit(['a cat']);v.get_feature_names()
+from sklearn.feature_selection import RFE;from sklearn.svm import SVC;RFE(SVC(kernel='linear'),3)
+from sklearn.feature_selection import RFECV;;from sklearn.svm import SVC;;r=RFECV(SVC(kernel='linear'),cv=3).fit(X,y);;r.grid_scores_.max()
+from sklearn.feature_selection import SelectKBest,chi2;SelectKBest(chi2,k=2).fit(X,y)
+from sklearn.gaussian_process import GaussianProcess
+from sklearn.grid_search import GridSearchCV
+from sklearn.grid_search import GridSearchCV;;from sklearn.svm import SVC;;g=GridSearchCV(SVC(),{'C':[1,2]},cv=3).fit(X,y);;for p,m,s in g.grid_scores_:;;    print(p,m,s.std()*2)
+from sklearn.grid_search import GridSearchCV;;from sklearn.svm import SVC;;g=GridSearchCV(SVC(),{'C':[1,2]},cv=3).fit(X,y);;print(len(g.grid_scores_))
+from sklearn.grid_search import GridSearchCV;;from sklearn.svm import SVC;;g=GridSearchCV(SVC(),{'C':[1,2]},cv=3).fit(X,y);;v=[r[1] for r in g.grid_scores_]
+from sklearn.impute import SimpleImputer;SimpleImputer(missing_values='NaN',strategy='mean').fit(X)
+from sklearn.inspection import plot_partial_dependence
+from sklearn.lda import LDA
+from sklearn.learning_curve import learning_curve
+from sklearn.linear_model import BayesianRidge;;BayesianRidge(n_iter=50).fit(X,y)
+from sklearn.linear_model import Lasso;Lasso(alpha=.1).fit(X,y)
+from sklearn.linear_model import Lasso;Lasso(alpha=.1,normalize=True)
+from sklearn.linear_model import lasso_path;;lasso_path(X,y,5e-3)
+from sklearn.linear_model import LassoCV;;LassoCV(n_alphas=5,cv=3).fit(X,y)
+from sklearn.linear_model import LinearRegression;LinearRegression(fit_intercept=True,n_jobs=2).fit(X,y)
+from sklearn.linear_model import LinearRegression;LinearRegression(normalize=True)
+from sklearn.linear_model import LogisticRegression;LogisticRegression().fit(X,y)
+from sklearn.linear_model import LogisticRegression;LogisticRegression(alpha=0).fit(X,yb)
+from sklearn.linear_model import LogisticRegression;LogisticRegression(alpha=0.1).fit(X,y)
+from sklearn.linear_model import LogisticRegression;LogisticRegression(C=10).fit(X,y)
+from sklearn.linear_model import LogisticRegression;LogisticRegression(C=1e5,solver='liblinear').fit(X,y)
+from sklearn.linear_model import LogisticRegression;LogisticRegression(l1_ratio=1).fit(X,yb)
+from sklearn.linear_model import LogisticRegression;LogisticRegression(l1_ratio=1,solver='liblinear').fit(X,yb)
+from sklearn.linear_model import LogisticRegression;LogisticRegression(multi_class='ovr').fit(X,y)
+from sklearn.linear_model import LogisticRegression;LogisticRegression(penalty='l1',solver='liblinear').fit(X,yb)
+from sklearn.linear_model import LogisticRegression;LogisticRegression(penalty='l2').fit(X,y)
+from sklearn.linear_model import LogisticRegression;LogisticRegression(penalty='none').fit(X,y)
+from sklearn.linear_model import LogisticRegression;LogisticRegression(penalty=None).fit(X,y)
+from sklearn.linear_model import LogisticRegression;LogisticRegression(random_state=0,n_jobs=2).fit(X,y)
+from sklearn.linear_model import PassiveAggressiveClassifier;PassiveAggressiveClassifier(max_iter=50).fit(X,y)
+from sklearn.linear_model import Perceptron;Perceptron(n_iter=40)
+from sklearn.linear_model import RandomizedLasso
+from sklearn.linear_model import RANSACRegressor,LinearRegression;;RANSACRegressor(base_estimator=LinearRegression(),min_samples=20).fit(X,y)
+from sklearn.linear_model import Ridge;Ridge(normalize=True)
+from sklearn.linear_model import RidgeCV;RidgeCV(alphas=[1],store_cv_values=True)
+from sklearn.linear_model import SGDClassifier;;SGDClassifier(n_iter=5).fit(X,y)
+from sklearn.linear_model import SGDClassifier;SGDClassifier(loss='hinge',penalty=None,learning_rate='pa1',eta0=1.0).fit(X,y)
+from sklearn.linear_model import SGDClassifier;SGDClassifier(loss='log').fit(X,y)
+from sklearn.linear_model import SGDClassifier;SGDClassifier(n_iter=5)
+from sklearn.linear_model import SGDRegressor;SGDRegressor(loss='squared_loss').fit(X,y)
+from sklearn.linear_model.logistic import LogisticRegression
+from sklearn.manifold import Isomap;;Isomap(5,n_components=2).fit(X)
+from sklearn.manifold import MDS;;MDS(dissimilarity='precomputed',n_init=1).fit(abs(X[:9,None]-X[None,:9]).sum(2))
+from sklearn.manifold import TSNE;TSNE(max_iter=300).fit_transform(X)
+from sklearn.manifold import TSNE;TSNE(n_iter=300)
+from sklearn.metrics import accuracy_score,f1_score;f1_score(y,y,average='macro')
+from sklearn.metrics import brier_score_loss;;brier_score_loss(yb,y_prob=yb*.9)
+from sklearn.metrics import classification_report;classification_report(y,y,[0,1,2])
+from sklearn.metrics import confusion_matrix;confusion_matrix(y,y,[0,1,2])
+from sklearn.metrics import ConfusionMatrixDisplay;from sklearn.svm import SVC;ConfusionMatrixDisplay.from_estimator(SVC().fit(X,y),X,y)
+from sklearn.metrics import get_scorer_names;get_scorer_names()
+from sklearn.metrics import jaccard_similarity_score
+from sklearn.metrics import mean_squared_error;mean_squared_error([1,2],[1,3],squared=False)
+from sklearn.metrics import plot_confusion_matrix
+from sklearn.metrics import plot_roc_curve
+from sklearn.metrics import precision_recall_curve;;precision_recall_curve(yb,probas_pred=X[:,0])
+from sklearn.metrics import roc_auc_score,roc_curve;roc_auc_score(yb,yb)
+from sklearn.metrics import root_mean_squared_error;root_mean_squared_error([1,2],[1,3])
+from sklearn.metrics.classification import accuracy_score
+from sklearn.metrics.scorer import make_scorer
+from sklearn.mixture import DPGMM;;DPGMM(n_components=3,alpha=.1).fit(X)
+from sklearn.mixture import GaussianMixture;;GaussianMixture(2,init_params='kmeans').fit(X)
+from sklearn.mixture import GMM
+from sklearn.mixture import GMM;;g=GMM(2).fit(X);;l,r=g.score_samples(X)
+from sklearn.mixture import GMM;;g=GMM(n_components=2,n_iter=50).fit(X);;g.covars_.shape;;g.score_samples(X)[0].shape
+from sklearn.model_selection import cross_val_predict,learning_curve,validation_curve
+from sklearn.model_selection import cross_val_score;from sklearn.svm import SVC;cross_val_score(SVC(),X,y,'accuracy',3)
+from sklearn.model_selection import cross_val_score;from sklearn.svm import SVC;cross_val_score(SVC(),X,y,cv=3)
+from sklearn.model_selection import cross_val_score;from sklearn.svm import SVC;cross_val_score(SVC(),X,y,scoring='mean_squared_error')
+from sklearn.model_selection import GridSearchCV;from sklearn.linear_model import LogisticRegression;GridSearchCV(LogisticRegression(),{'penalty':['l1','l2']}).fit(X,y)
+from sklearn.model_selection import GridSearchCV;from sklearn.svm import SVC;GridSearchCV(SVC(),{'C':[1]}).fit(X,y).grid_scores_
+from sklearn.model_selection import GridSearchCV;from sklearn.svm import SVC;GridSearchCV(SVC(),{'C':[1]},iid=False)
+from sklearn.model_selection import KFold;;for a,b in KFold(3).split(X):;;    X[a]
+from sklearn.model_selection import KFold;;KFold(n_splits=3,shuffle=True,random_state=1)
+from sklearn.model_selection import KFold;KFold(150,n_folds=3)
+from sklearn.model_selection import KFold;KFold(n_splits=3,random_state=1)
+from sklearn.model_selection import train_test_split;train_test_split(X,y,test_size=0.2,random_state=0)
+from sklearn.model_selection import validation_curve;from sklearn.svm import SVC;validation_curve(SVC(),X,y,'gamma',[1,2])
+from sklearn.multiclass import OneVsRestClassifier;from sklearn.linear_model import LogisticRegression;OneVsRestClassifier(LogisticRegression(solver='liblinear')).fit(X,y)
+from sklearn.multioutput import MultiOutputClassifier
+from sklearn.naive_bayes import GaussianNB;GaussianNB().fit(X,y).sigma_
+from sklearn.naive_bayes import GaussianNB;GaussianNB().fit(X,y).var_
+from sklearn.neighbors import DistanceMetric;;DistanceMetric.get_metric('euclidean')
+from sklearn.neighbors import KNeighborsClassifier;KNeighborsClassifier(3).fit(X,y)
+from sklearn.neighbors import LSHForest
+from sklearn.neighbors.kde import KernelDensity
+from sklearn.neural_network import MLPClassifier;MLPClassifier((10,))
+from sklearn.neural_network import MLPRegressor;;MLPRegressor((10,)).fit(X,y)
+from sklearn.neural_network import MLPRegressor;MLPRegressor((10,)).fit(X,y)
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import Imputer
+from sklearn.preprocessing import LabelEncoder,OneHotEncoder
+from sklearn.preprocessing import LabelEncoder;LabelEncoder().fit_transform(['a','b'])
+from sklearn.preprocessing import OneHotEncoder;OneHotEncoder(categorical_features=[0])
+from sklearn.preprocessing import OneHotEncoder;OneHotEncoder(sparse=False).fit(X)
+from sklearn.preprocessing import PolynomialFeatures;PolynomialFeatures(2).fit(X).get_feature_names()
+from sklearn.preprocessing.data import StandardScaler
+from sklearn.qda import QDA
+from sklearn.semi_supervised import label_propagation;;label_propagation.LabelSpreading(alpha=.8).fit(X,y)
+from sklearn.svm import LinearSVC;LinearSVC(C=1).fit(X,y)
+from sklearn.svm import SVC;;SVC(kernel=lambda a,b:a@b.T).fit(X,y)
+from sklearn.svm import SVC;SVC(1.0,'linear')
+from sklearn.svm import SVC;SVC(gamma='auto').fit(X,y)
+from sklearn.svm import SVC;SVC(kernel='linear',C=1).fit(X,y)
+from sklearn.svm import SVC;SVC(probability=True).fit(X,y)
+from sklearn.svm.classes import SVC
+from sklearn.tree import DecisionTreeClassifier;DecisionTreeClassifier('entropy')
+from sklearn.tree import DecisionTreeClassifier;DecisionTreeClassifier(criterion='entropy',max_depth=3).fit(X,y).tree_.value
+from sklearn.tree import DecisionTreeClassifier;DecisionTreeClassifier(presort=True)
+from sklearn.tree import DecisionTreeRegressor;DecisionTreeRegressor(criterion='friedman_mse').fit(X,y)
+from sklearn.tree import DecisionTreeRegressor;DecisionTreeRegressor(criterion='mae').fit(X,y)
+from sklearn.tree import export_graphviz,plot_tree
+from sklearn.tree.tree import DecisionTreeClassifier
+from sklearn.utils._testing import ignore_warnings
+from sklearn.utils.linear_assignment_ import linear_assignment
+from sklearn.utils.testing import ignore_warnings
+
+[sp] SciPy
+from numpy import interp,triu
+print(stats.mode([1,1,2]))
+import scipy as sp;sp.zeros(3)
+from scipy import integrate;integrate.simps(x)
+from scipy import interp
+from scipy import signal;signal.gaussian(5,1)
+from scipy.cluster.hierarchy import linkage,dendrogram
+from scipy.fftpack import fft
+from scipy.integrate import cumtrapz
+from scipy.integrate import cumulative_trapezoid;cumulative_trapezoid(x,x)
+from scipy.integrate import simps
+from scipy.integrate import simpson,trapezoid,cumulative_trapezoid;simpson(x,x)
+from scipy.integrate import simpson;simpson(x,x=x)
+from scipy.integrate import trapezoid;trapezoid(x,x)
+from scipy.integrate import trapz
+from scipy.interpolate import interp2d;interp2d([0,1],[0,1],[[1,2],[3,4]])
+from scipy.linalg import pinv2
+from scipy.linalg import triu
+import scipy.misc
+from scipy.misc import comb
+from scipy.misc import imread
+from scipy.ndimage import imread
+import scipy.ndimage.filters as fi;;fi.gaussian_filter(x,1)
+from scipy.ndimage.filters import gaussian_filter
+from scipy.ndimage.interpolation import zoom
+from scipy.optimize.minpack import curve_fit
+from scipy.signal import hann
+from scipy.signal.signaltools import convolve;;convolve([1,2],[1,2])
+from scipy.signal.windows import gaussian
+import scipy.sparse as s;s.csr_matrix([[1]]).A
+from scipy.sparse import csr_matrix;csr_matrix([[1]]).toarray()
+from scipy.sparse.csr import csr_matrix;;csr_matrix([[1]])
+from scipy.special import comb,factorial,logsumexp
+from scipy.stats.stats import pearsonr
+import scipy;scipy.array([1])
+import scipy;scipy.mean([1])
+stats.binom_test(3,10)
+stats.binomtest(3,10).pvalue
+stats.binomtest(3,10,0.5).pvalue
+stats.chi2.sf(1,2)
+stats.chisqprob
+stats.itemfreq([1,1])
+stats.kde.gaussian_kde
+stats.median_abs_deviation(x,scale='normal')
+stats.median_absolute_deviation(x)
+stats.mode([1,1,2]).mode[0]
+stats.mode([1,1,2])[0]
+stats.mode([1,1,2])[0][0]
+stats.multivariate_normal([0],[[1]])
+stats.pearsonr([1,2,3],[1,2,4])
+stats.sem(x)
+stats.trim_mean(x,0.1)
+stats.zscore(x)
+
+[mp] Matplotlib
+a=fig.add_subplot(projection='3d');a.w_xaxis
+a=fig.add_subplot(projection='3d',elev=-150,azim=110);print(len(fig.axes))
+c=plt.contour(np.random.rand(5,5));;plt.clabel(c)
+c=plt.contour(np.random.rand(5,5));;plt.legend([c.collections[0]],['a'])
+c=plt.contourf(np.random.rand(5,5));;for q in c.collections:;;    q.set_edgecolor('face')
+fig.add_subplot(111,projection='3d')
+fig.canvas.manager.set_window_title('x')
+fig.canvas.set_window_title('x')
+fig.gca(projection='3d')
+l=plt.plot(x);;fig.legend(l,labels=['a'])
+import matplotlib as mpl;;mpl.patches.Ellipse((0,0),1,2,30,color='r')
+from matplotlib.cm import get_cmap
+matplotlib.cm.get_cmap('viridis')
+from matplotlib.colors import LinearSegmentedColormap;;plt.cm.register_cmap(cmap=LinearSegmentedColormap.from_list('t1',['r','b']))
+from matplotlib.colors import ListedColormap;ListedColormap(('r','b'))(0)
+from matplotlib.finance import candlestick_ohlc
+import matplotlib.mlab as mlab;mlab.normpdf(x,0,1)
+from matplotlib.mlab import PCA
+matplotlib.use('Agg',warn=False)
+from mpl_toolkits.axes_grid import make_axes_locatable
+from mpl_toolkits.axes_grid1 import make_axes_locatable
+from mpl_toolkits.mplot3d import Axes3D;;ax=Axes3D(fig,rect=[0,0,.95,1],elev=48,azim=134);;len(fig.axes)
+from mpl_toolkits.mplot3d import Axes3D;a=Axes3D(fig,elev=-150,azim=110);print(len(fig.axes))
+import mpl_toolkits.mplot3d.axes3d as p3;;ax=p3.Axes3D(fig);;len(fig.axes)
+plt.axes(projection='3d')
+plt.axes(projection='3d',elev=10)
+plt.axis('equal')
+plt.axvspan(0,1,alpha=.5)
+plt.boxplot([x],labels=['a'])
+plt.boxplot([x],orientation='horizontal')
+plt.boxplot([x],tick_labels=['a'])
+plt.boxplot([x],vert=False)
+plt.cm.get_cmap('viridis')
+plt.cm.get_cmap('viridis',10)
+plt.cm.Set1(range(3))
+plt.cm.spectral
+plt.contour(np.random.rand(5,5),linetypes='--')
+plt.errorbar(x,x,x)
+plt.gca().get_legend_handles_labels()
+plt.gca().set_color_cycle(['r'])
+plt.gca().set_prop_cycle(color=['r'])
+plt.gca(projection='3d')
+plt.get_cmap('viridis')
+plt.grid(b=True)
+plt.grid(True)
+plt.grid(visible=True)
+plt.hist(x,bins=3,density=1)
+plt.hist(x,density=True)
+plt.hist(x,normed=True)
+plt.hist2d(x,x)
+plt.hold(True)
+plt.imshow([[1]],cmap='spectral')
+plt.imshow([[1]],cmap='Vega10')
+plt.ion()
+plt.legend(('a',),loc='best')
+plt.legend(['a'],loc='upper center',bbox_to_anchor=(0.5,1))
+plt.pcolormesh(np.arange(3),np.arange(3),np.ones((3,3)))
+plt.pie([1,2],labels=['a','b'],autopct='%1.1f%%',shadow=True)
+plt.plot(x,x,'o')
+plt.plot_date(x,x)
+plt.savefig('/dev/null',frameon=False)
+plt.scatter(x,x,c=x,cmap=plt.cm.Paired,edgecolor='k')
+plt.scatter(x,x,c=x,cmap=plt.cm.rainbow)
+plt.scatter(x[0:1],x[0:1],c=ListedColormap(('r','b'))(0)) if 0 else None
+plt.stem(x,x,use_line_collection=True)
+plt.style.use('ggplot')
+plt.style.use('seaborn')
+plt.style.use('seaborn-v0_8-whitegrid')
+plt.style.use('seaborn-whitegrid')
+plt.subplot(111,axisbg='r')
+plt.subplot(111,facecolor='r')
+plt.subplot(2,4/2,1)
+plt.subplots_adjust(hspace=.5)
+plt.tight_layout()
+plt.violinplot([x],vert=False)
+plt.xticks(range(3),['a','b','c'],rotation='vertical')
+
+[sns] seaborn
+sns.barplot('b','a',data=df)
+sns.barplot(df['b'],df['a'])
+sns.barplot(x='b',y='a',data=df,ci=None)
+sns.barplot(x='b',y='a',data=df,errorbar=None)
+sns.boxplot('b','a',data=df)
+sns.boxplot(df['a'])
+sns.catplot(x='b',y='a',data=df,kind='point',height=4)
+sns.catplot(x='b',y='a',data=df,size=4)
+sns.clustermap(df[['a','c']],row_cluster=False)
+sns.corrplot(df)
+sns.countplot('b',data=df)
+sns.countplot(df['b'])
+sns.countplot(x='b',data=df)
+sns.countplot(x=df['b'])
+sns.despine()
+sns.distplot(df['a'])
+sns.distplot(df['a'],kde=False,bins=3)
+sns.FacetGrid(df,col='b').map(sns.scatterplot,'a','c')
+sns.FacetGrid(df,col='b',size=3)
+sns.factorplot('b','a',data=df)
+sns.heatmap(df.corr(),annot=True)
+sns.heatmap(df[['a','c']].corr(),annot=True)
+sns.histplot(df['a'],bins=3)
+sns.histplot(df['a'],kde=True,stat='density')
+sns.jointplot('a','c',data=df)
+sns.jointplot(x='a',y='c',data=df,height=4)
+sns.jointplot(x='a',y='c',data=df,size=4)
+sns.jointplot(x='a',y='c',data=df,stat_func=None)
+sns.kdeplot(df['a'],bw=.2)
+sns.kdeplot(df['a'],bw_method=.2)
+sns.kdeplot(df['a'],df['c'])
+sns.kdeplot(df['a'],df['c'],shade=True,shade_lowest=False)
+sns.kdeplot(df['a'],shade=True)
+sns.kdeplot(x=df['a'],y=df['c'],fill=True)
+sns.lineplot('a','c',data=df)
+sns.lineplot(x='a',y='c',data=df,ci=None)
+sns.lmplot('a','c',df)
+sns.lmplot(x='a',y='c',data=df,size=4)
+sns.lvplot(x='b',y='a',data=df)
+sns.pairplot(df,'b')
+sns.pairplot(df,height=2)
+sns.pairplot(df,hue='b')
+sns.pairplot(df,size=2)
+sns.pointplot('b','a',data=df)
+sns.regplot('a','c',data=df)
+sns.regplot(df['a'],df['c'])
+sns.residplot('a','c',df)
+sns.residplot(x='a',y='c',data=df)
+sns.scatterplot('a','c',data=df)
+sns.scatterplot(df['a'],df['c'])
+sns.set(style='whitegrid')
+sns.set_palette('husl',8)
+sns.set_style('whitegrid')
+sns.stripplot(x='b',y='a',data=df,dodge=True)
+sns.stripplot(x='b',y='a',data=df,split=True)
+sns.swarmplot('b','a',data=df)
+sns.tsplot([1,2])
+sns.violinplot('b','a',data=df)
+sns.violinplot(x='b',y='a',data=df,density_norm='count')
+sns.violinplot(x='b',y='a',data=df,scale='count')
+
+[k] Keras
+Dense(4,init='uniform')
+Dense(4,kernel_initializer='uniform')
+Dense(4,W_regularizer=None)
+Dense(output_dim=4)
+from keras import backend as K;;K.image_dim_ordering()=='th'
+from keras import backend as K;;K.set_image_dim_ordering('tf')
+from keras import backend as K;K.clear_session()
+from keras import backend as K;K.epsilon()
+from keras import backend as K;K.image_data_format()
+from keras import backend as K;K.image_dim_ordering()
+from keras import backend as K;K.mean(X)
+from keras import backend as K;K.sum
+from keras import initializations;;initializations.get('uniform')
+from keras import objectives
+from keras import ops;ops.mean(X)
+from keras.applications.vgg16 import VGG16,preprocess_input
+from keras.callbacks import EarlyStopping;EarlyStopping(monitor='val_acc')
+from keras.callbacks import ModelCheckpoint;ModelCheckpoint('m.h5')
+from keras.callbacks import ModelCheckpoint;ModelCheckpoint('m.hdf5',save_best_only=True)
+from keras.callbacks import ModelCheckpoint;ModelCheckpoint('m.keras')
+from keras.callbacks import ModelCheckpoint;ModelCheckpoint('m.keras',period=5)
+from keras.callbacks import ModelCheckpoint;ModelCheckpoint('w.h5',save_weights_only=True)
+from keras.callbacks import ModelCheckpoint;ModelCheckpoint('w.weights.h5',save_weights_only=True)
+from keras.constraints import maxnorm;;Dense(4,kernel_constraint=maxnorm(3))
+from keras.datasets import mnist
+from keras.engine.topology import InputLayer
+from keras.engine.topology import Layer
+from keras.initializers import glorot_uniform
+from keras.layers import BatchNormalization;BatchNormalization(mode=0)
+from keras.layers import concatenate,Concatenate
+from keras.layers import Conv2D;c=Conv2D(32,3,3);print(c.strides)
+from keras.layers import Conv2D;Conv2D(32,(3,3),border_mode='same')
+from keras.layers import Conv2D;Conv2D(32,3,3)
+from keras.layers import Conv3D;;Conv3D(8,3,3,3)
+from keras.layers import Convolution1D;;Convolution1D(nb_filter=8,filter_length=3,border_mode='same')
+from keras.layers import Convolution2D
+from keras.layers import Convolution2D;;Convolution2D(nb_filter=8,nb_row=3,nb_col=3)
+from keras.layers import CuDNNLSTM
+from keras.layers import Dropout;Dropout(.5)
+from keras.layers import Dropout;Dropout(p=.5)
+from keras.layers import Embedding;;Embedding(10,4,input_length=5,dropout=.2)
+from keras.layers import Embedding;Embedding(10,4,input_length=3)
+from keras.layers import GaussianNoise;;GaussianNoise(sigma=.1)
+from keras.layers import LeakyReLU;;LeakyReLU(alpha=.3)
+from keras.layers import LocallyConnected2D
+from keras.layers import LSTM;;LSTM(8,dropout_W=.2,dropout_U=.2)
+from keras.layers import LSTM;;LSTM(8,inner_activation='sigmoid',inner_init='orthogonal')
+from keras.layers import MaxPooling1D;;MaxPooling1D(pool_length=2)
+from keras.layers import MaxPooling2D;;MaxPooling2D((2,2),dim_ordering='tf')
+from keras.layers import MaxPooling2D;MaxPooling2D((2,2),padding='same',data_format='channels_first')
+from keras.layers import MaxPooling2D;MaxPooling2D(pool_size=(2,2),dim_ordering='th')
+from keras.layers import Merge
+from keras.layers import merge;merge([1],mode='concat')
+from keras.layers.advanced_activations import LeakyReLU
+from keras.layers.convolutional import Conv2D
+from keras.layers.core import Dense
+from keras.layers.embeddings import Embedding
+import keras.layers.merge
+from keras.layers.normalization import BatchNormalization
+from keras.layers.pooling import MaxPooling2D
+from keras.layers.recurrent import LSTM
+from keras.layers.wrappers import Bidirectional
+from keras.losses import categorical_crossentropy
+from keras.metrics import categorical_accuracy
+from keras.metrics import precision
+from keras.models import load_model,Model
+from keras.models import Model;;from keras.layers import Input;;i=Input((3,));;Model(input=i,output=Dense(2)(i))
+from keras.models import Model;;from keras.layers import Input;;i=Input((3,));;Model(inputs=i,outputs=Dense(2)(i))
+from keras.models import model_from_json
+from keras.optimizers import adam
+from keras.optimizers import Adam;Adam(learning_rate=0.001,decay=1e-6)
+from keras.optimizers import Adam;Adam(lr=0.001)
+from keras.optimizers import RMSprop;RMSprop(0.001)
+from keras.optimizers import RMSprop;RMSprop(lr=0.001)
+from keras.optimizers import SGD;SGD(learning_rate=0.01,momentum=.9,nesterov=True)
+from keras.preprocessing import image;image.load_img
+from keras.preprocessing.image import ImageDataGenerator
+from keras.preprocessing.image import load_img,img_to_array
+from keras.preprocessing.sequence import pad_sequences
+from keras.preprocessing.text import Tokenizer
+from keras.regularizers import l2,activity_l2;;Dense(4,W_regularizer=l2(.01),activity_regularizer=activity_l2(.01))
+from keras.regularizers import l2,l1_l2
+from keras.utils import multi_gpu_model
+from keras.utils import np_utils
+from keras.utils import plot_model
+from keras.utils import to_categorical
+from keras.utils.np_utils import to_categorical
+from keras.utils.vis_utils import plot_model
+from keras.utils.visualize_util import plot
+from keras.wrappers.scikit_learn import KerasClassifier
+import keras;print([n for n in 'mean sum square abs sqrt exp log max min argmax argmin equal cast concatenate reshape stack maximum minimum clip round sigmoid softmax relu tanh dot matmul ones zeros ones_like zeros_like shape expand_dims squeeze transpose flatten cumsum prod greater less not_equal any all std var sign pow sin cos epsilon int_shape ndim variable constant batch_dot l2_normalize categorical_crossentropy binary_crossentropy sum repeat tile switch gradients function placeholder random_normal flatten batch_flatten permute_dimensions'.split() if not hasattr(keras.ops,n)])
+m.compile(optimizer='adam',loss='categorical_crossentropy',metrics=['accuracy'])
+m.compile(optimizer='adam',loss='categorical_crossentropy',metrics=['accuracy']);print(m.metrics_names)
+m.compile(optimizer='rmsprop',loss='mse',metrics=['acc'])
+m.layers[0].get_weights()
+m.layers[0].input_shape
+m.layers[0].output_shape
+m.predict(X)
+m.predict_classes(X)
+m.predict_proba(X)
+m.reset_states()
+m.summary()
+m.to_yaml()
+
+[o] Python and other libraries
+from collections import Iterable
+from collections import OrderedDict,Counter
+import collections;collections.Mapping
+import ConfigParser
+import cPickle as pickle
+import cPickle;;cPickle.dumps(1)
+import cv2;_,c,h=cv2.findContours(np.zeros((9,9),np.uint8),cv2.RETR_TREE,cv2.CHAIN_APPROX_SIMPLE)
+import cv2;c,h=cv2.findContours(np.zeros((9,9),np.uint8),cv2.RETR_TREE,cv2.CHAIN_APPROX_SIMPLE)
+import cv2;cv2.CascadeClassifier
+import cv2;cv2.cv.CV_BGR2GRAY
+import cv2;cv2.CV_LOAD_IMAGE_GRAYSCALE
+import cv2;cv2.data.haarcascades
+import cv2;cv2.dnn.readNetFromCaffe
+import cv2;cv2.goodFeaturesToTrack
+import cv2;cv2.HoughLines
+import cv2;cv2.IMREAD_GRAYSCALE
+import cv2;cv2.ml.KNearest_create
+import cv2;cv2.SIFT_create()
+import cv2;cv2.xfeatures2d.SIFT_create()
+from distutils.version import LooseVersion
+exec 'x=1'
+f=lambda a,b:a+b;;f(1,2)
+for i in xrange(4): print i,;;print
+import fractions;fractions.gcd
+import Image
+from imblearn.over_sampling import SMOTE;;X=np.random.rand(40,2);y=np.array([0]*30+[1]*10);;X2,y2=SMOTE(random_state=1).fit_sample(X,y)
+from imblearn.over_sampling import SMOTE;SMOTE(n_jobs=2)
+from imblearn.over_sampling import SMOTE;SMOTE(random_state=1,kind='regular')
+from imblearn.over_sampling import SMOTE;SMOTE(ratio='minority')
+from imblearn.under_sampling import RandomUnderSampler;RandomUnderSampler(return_indices=True)
+import imp
+import inspect;inspect.getargspec
+from itertools import izip
+import joblib;;joblib.Memory(cachedir=None)
+import joblib;joblib.dump
+k={'b':1,'a':2}.keys();;k.sort()
+len(filter(None,[0,1]))
+import lightgbm as lgb;X=np.random.rand(40,3);d=lgb.Dataset(X,X[:,0]);lgb.train({'verbose':-1},d,3,valid_sets=[d],early_stopping_rounds=2)
+import lightgbm as lgb;X=np.random.rand(40,3);d=lgb.Dataset(X,X[:,0]);lgb.train({'verbose':-1},d,3,verbose_eval=1)
+import lightgbm as lgb;X=np.random.rand(40,3);d=lgb.Dataset(X,X[:,0],silent=True)
+import lightgbm as lgb;X=np.random.rand(40,3);lgb.LGBMRegressor(verbose=-1).fit(X,X[:,0],eval_set=[(X,X[:,0])],early_stopping_rounds=3)
+import lightgbm as lgb;X=np.random.rand(40,3);lgb.LGBMRegressor(verbose=-1).fit(X,X[:,0],verbose=False)
+map(int,['1','2'])[0]
+import math;math.gcd(4,6)
+from nltk.corpus import stopwords
+import nltk;;nltk.download
+import nltk;nltk.word_tokenize
+import os;os.getcwdu
+from PIL import Image,ImageDraw;ImageDraw.Draw(Image.new('L',(40,40))).textbbox((0,0),'a')[2:]
+from PIL import Image,ImageDraw;ImageDraw.Draw(Image.new('L',(40,40))).textsize('a')
+from PIL import Image;Image.BICUBIC
+from PIL import Image;Image.LANCZOS
+from PIL import Image;Image.new('L',(4,4)).resize((2,2),Image.ANTIALIAS)
+from PIL import ImageFont;ImageFont.load_default().getbbox('a')[2:]
+from PIL import ImageFont;ImageFont.load_default().getsize('a')
+print 'x'
+print >>open('/dev/null','w'), 'a'
+import Queue
+r=range(3)+[5]
+try:;;    raise ValueError, 'bad';;except ValueError as e: pass
+range(6/2)
+reduce(lambda a,b:a+b,[1])
+sorted({'b':1}.keys())
+import statsmodels.api as sm;;sm.tsa.AR([1.,2.,3.])
+import statsmodels.api as sm;sm.add_constant(np.ones((3,1)))
+import statsmodels.api as sm;sm.nonparametric.lowess
+import statsmodels.api as sm;sm.OLS
+import statsmodels.api as sm;sm.tsa.ARMA
+import statsmodels.api as sm;sm.tsa.statespace.SARIMAX
+import statsmodels.formula.api as sm;sm.OLS
+import statsmodels.formula.api as smf;smf.ols
+from statsmodels.tsa.arima.model import ARIMA
+from statsmodels.tsa.arima.model import ARIMA;ARIMA(np.random.rand(40),order=(1,1,0)).fit().forecast(3)
+from statsmodels.tsa.arima.model import ARIMA;ARIMA(np.random.rand(40),order=(1,1,0)).fit(disp=0)
+from statsmodels.tsa.arima_model import ARIMA;ARIMA(np.arange(30.),order=(1,1,0))
+from statsmodels.tsa.seasonal import seasonal_decompose;seasonal_decompose(np.arange(30.),freq=7)
+from statsmodels.tsa.seasonal import seasonal_decompose;seasonal_decompose(np.arange(30.),period=7)
+import string;string.letters
+from StringIO import StringIO
+import StringIO;;StringIO.StringIO('a')
+import sys;reload(sys)
+import sys;sys.maxint
+import time;time.clock()
+import Tkinter
+unicode('a')
+from urllib import urlretrieve
+import urllib2
+import urllib2;;urllib2.Request('http://x.y')
+import urllib;urllib.urlopen
+import urllib;urllib.urlretrieve
+from xgboost import XGBClassifier;X=np.random.rand(40,3);y=(X[:,0]>.5).astype(int);XGBClassifier(n_estimators=3).fit(X,y).predict(X,iteration_range=(0,2))
+from xgboost import XGBClassifier;X=np.random.rand(40,3);y=(X[:,0]>.5).astype(int);XGBClassifier(n_estimators=3).fit(X,y).predict(X,ntree_limit=2)
+from xgboost import XGBClassifier;X=np.random.rand(40,3);y=(X[:,0]>.5).astype(int);XGBClassifier(n_estimators=3).fit(X,y,early_stopping_rounds=3,eval_set=[(X,y)])
+from xgboost import XGBClassifier;X=np.random.rand(40,3);y=(X[:,0]>.5).astype(int);XGBClassifier(n_estimators=3).fit(X,y,eval_metric='logloss')
+from xgboost import XGBClassifier;X=np.random.rand(40,3);y=(X[:,0]>.5).astype(int);XGBClassifier(n_estimators=3).set_params(eval_metric='logloss',early_stopping_rounds=2).fit(X,y,eval_set=[(X,y)],verbose=False)
+from xgboost import XGBClassifier;X=np.random.rand(40,3);y=(X[:,0]>.5).astype(int);XGBClassifier(n_estimators=3,use_label_encoder=False).fit(X,y)
+from xgboost import XGBRegressor;X=np.random.rand(40,3);XGBRegressor(n_estimators=3,objective='reg:linear').fit(X,X[:,0])
+from xgboost import XGBRegressor;X=np.random.rand(40,3);XGBRegressor(n_estimators=3,silent=True).fit(X,X[:,0])
+xrange(3)
+z=zip([1],[2]);;for p in z: pass
+z=zip([1],[2]);;z[0]
+{'a':1}.keys()[0]
+{}.has_key(1)
+{}.iteritems()

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+  <title>oldtutorial: make old machine learning code run again</title>
+  <meta name="description" content="Paste old Python machine learning code or open the notebook. Get code that runs with today's libraries, and the reason for every change.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23fdfefb'/%3E%3Cpath d='M0 4h32v7H0zm0 14h32v7H0z' fill='%23c9e6cc'/%3E%3Cg fill='%23716a5b'%3E%3Ccircle cx='4' cy='7.5' r='2'/%3E%3Ccircle cx='4' cy='16' r='2'/%3E%3Ccircle cx='4' cy='24.5' r='2'/%3E%3Ccircle cx='28' cy='7.5' r='2'/%3E%3Ccircle cx='28' cy='16' r='2'/%3E%3Ccircle cx='28' cy='24.5' r='2'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <p class="name">oldtutorial</p>
+    <a href="https://github.com/Thinuda-GIT/oldtutorial">Source code</a>
+  </header>
+
+  <main id="ask">
+    <h1>Make old machine learning code run again</h1>
+    <p class="lead">Paste the code or open the notebook. You get new code, and the reason for every change.</p>
+    <form id="form">
+      <label for="code">Old Python code, or the error message it gives</label>
+      <div class="paper"><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" placeholder="from sklearn.cross_validation import train_test_split"></textarea></div>
+      <p class="bad" id="problem" role="alert" hidden></p>
+      <div class="go">
+        <button class="press">Fix it</button>
+        <label class="open"><input type="file" id="file" accept=".ipynb,.py,.txt"><span>Open a notebook or .py file</span></label>
+        <button type="button" class="plain" id="try">Fill in an example</button>
+      </div>
+      <p class="small">Your code stays on this device.</p>
+    </form>
+  </main>
+
+  <main id="answer" hidden>
+    <h1 id="headline" tabindex="-1"></h1>
+    <p class="lead" id="sub"></p>
+    <div class="go">
+      <button type="button" class="press" id="save"></button>
+      <button type="button" class="plain" id="copy"></button>
+      <button type="button" class="plain" id="again">Fix something else</button>
+    </div>
+    <div id="todo" hidden><h2>Look at these yourself</h2><ul></ul></div>
+    <div id="listing">
+      <div class="top"><p class="key"><span class="was">Old code</span><span class="is">New code</span></p><label class="check"><input type="checkbox" id="all"> Show the lines that stay the same</label></div>
+      <div class="paper" id="lines"></div>
+    </div>
+    <p class="pip" id="pip"></p>
+    <p class="limits">oldtutorial reads your code but does not run it. It knows what changed in the libraries, not what your data looks like. Compare a few numbers with the tutorial before you trust the result.</p>
+  </main>
+  <p class="unseen" id="live" role="status"></p>
+  <noscript><p>This page needs JavaScript to read the code.</p></noscript>
+  <script src="python.js"></script>
+  <script src="rules.js"></script>
+  <script src="order.js"></script>
+  <script src="core.js"></script>
+  <script src="errors.js"></script>
+  <script src="notebook.js"></script>
+  <script src="samples/example.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

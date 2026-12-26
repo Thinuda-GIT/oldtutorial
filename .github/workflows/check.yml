@@ -1,0 +1,21 @@
+# Runs old and new code with the real libraries. Start it by hand on the Actions page, for example after a big release.
+name: Check with the real libraries
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -r samples/requirements.txt
+      - run: python check.py

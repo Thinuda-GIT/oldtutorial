@@ -1,0 +1,19 @@
+# The versions the rules were checked with. Remove the numbers to try newer ones.
+numpy==2.4.4
+pandas==3.0.2
+scipy==1.16.3
+scikit-learn==1.10.0
+matplotlib==3.11.2
+seaborn==0.13.2
+keras==3.16.0
+nltk==3.10.4
+statsmodels==0.15.0
+imbalanced-learn==0.14.2
+lightgbm==4.7.0
+pillow==13.0.0
+joblib==1.6.0
+openpyxl==3.1.5
+six==1.17.0
+xgboost-cpu==3.5.0; sys_platform == "linux"
+xgboost==3.5.0; sys_platform != "linux"
+opencv-python-headless==5.1.0.95

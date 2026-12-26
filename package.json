@@ -1,0 +1,16 @@
+{
+  "name": "oldtutorial",
+  "version": "1.0.0",
+  "description": "Make old Python machine learning code run with today's libraries. Paste the code or open the notebook, and see the reason for every change.",
+  "license": "MIT",
+  "author": "Thinuda Weththasingha",
+  "homepage": "https://thinuda-git.github.io/oldtutorial/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thinuda-GIT/oldtutorial.git"
+  },
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
